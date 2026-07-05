@@ -1,0 +1,412 @@
+/* Velora Premium E-Commerce Design Tokens & Styles */
+
+:root {
+  /* Color System */
+  --velora-primary: #1a56db;
+  --velora-primary-hover: #1e429f;
+  --velora-primary-rgb: 26, 86, 219;
+  --velora-dark: #111827;
+  --velora-text: #374151;
+  --velora-muted: #6b7280;
+  --velora-light: #f9fafb;
+  --velora-border: #e5e7eb;
+  --velora-card-bg: #ffffff;
+  --velora-yellow: #f59e0b;
+  
+  /* Shadows & Radius */
+  --velora-radius-sm: 8px;
+  --velora-radius-md: 12px;
+  --velora-radius-lg: 18px;
+  --velora-radius-pill: 50px;
+  
+  --velora-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --velora-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.05);
+  --velora-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.07);
+  
+  /* Typography */
+  --velora-font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --velora-font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* Transitions */
+  --velora-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --velora-transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global resets & styling overrides */
+body {
+  font-family: var(--velora-font-body);
+  color: var(--velora-text);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--velora-font-heading);
+  color: var(--velora-dark);
+  font-weight: 700;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--velora-light);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--velora-border);
+  border-radius: var(--velora-radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--velora-muted);
+}
+
+/* Typography Helpers */
+.text-gradient {
+  background: linear-gradient(135deg, var(--velora-primary) 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Premium Buttons */
+.btn-velora {
+  background-color: var(--velora-primary);
+  color: #ffffff;
+  font-family: var(--velora-font-heading);
+  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--velora-radius-md);
+  border: 1px solid transparent;
+  transition: var(--velora-transition);
+}
+
+.btn-velora:hover, .btn-velora:focus {
+  background-color: var(--velora-primary-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(26, 86, 219, 0.25);
+}
+
+.btn-velora-outline {
+  background-color: transparent;
+  color: var(--velora-primary);
+  font-family: var(--velora-font-heading);
+  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--velora-radius-md);
+  border: 2px solid var(--velora-primary);
+  transition: var(--velora-transition);
+}
+
+.btn-velora-outline:hover {
+  background-color: var(--velora-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(26, 86, 219, 0.15);
+}
+
+/* Premium Cards */
+.velora-card {
+  background-color: var(--velora-card-bg);
+  border: 1px solid var(--velora-border);
+  border-radius: var(--velora-radius-lg);
+  box-shadow: var(--velora-shadow-sm);
+  transition: var(--velora-transition);
+  overflow: hidden;
+  height: 100%;
+}
+
+.velora-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--velora-shadow-lg);
+  border-color: rgba(26, 86, 219, 0.15);
+}
+
+/* Card Hover Image Effects */
+.img-hover-scale {
+  overflow: hidden;
+}
+
+.img-hover-scale img {
+  transition: var(--velora-transition-slow);
+}
+
+.velora-card:hover .img-hover-scale img {
+  transform: scale(1.08);
+}
+
+/* Interactive badges */
+.badge-velora {
+  font-family: var(--velora-font-heading);
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--velora-radius-pill);
+}
+
+.badge-velora-primary {
+  background-color: rgba(26, 86, 219, 0.08);
+  color: var(--velora-primary);
+  border: 1px solid rgba(26, 86, 219, 0.2);
+}
+
+.badge-velora-new {
+  background-color: #10b981;
+  color: white;
+}
+
+.badge-velora-sale {
+  background-color: #ef4444;
+  color: white;
+}
+
+/* Input Fields */
+.form-control-velora {
+  border: 1px solid var(--velora-border);
+  border-radius: var(--velora-radius-md);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.95rem;
+  transition: var(--velora-transition);
+}
+
+.form-control-velora:focus {
+  border-color: var(--velora-primary);
+  box-shadow: 0 0 0 4px rgba(26, 86, 219, 0.1);
+  outline: none;
+}
+
+/* Navigation Overrides */
+.navbar-velora {
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--velora-border);
+  transition: var(--velora-transition);
+  z-index: 1000;
+}
+
+.nav-link-velora {
+  color: var(--velora-text);
+  font-family: var(--velora-font-heading);
+  font-weight: 500;
+  position: relative;
+  padding: 0.5rem 1rem !important;
+  transition: var(--velora-transition);
+}
+
+.nav-link-velora:hover, .nav-link-velora.active {
+  color: var(--velora-primary) !important;
+}
+
+.nav-link-velora::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--velora-primary);
+  transition: var(--velora-transition);
+  transform: translateX(-50%);
+}
+
+.nav-link-velora:hover::after, .nav-link-velora.active::after {
+  width: 60%;
+}
+
+/* Icon Buttons with Badges */
+.btn-icon-velora {
+  color: var(--velora-dark);
+  position: relative;
+  transition: var(--velora-transition);
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  border-radius: 50%;
+}
+
+.btn-icon-velora:hover {
+  color: var(--velora-primary);
+  background-color: rgba(26, 86, 219, 0.05);
+}
+
+.btn-icon-velora .badge-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: var(--velora-primary);
+  color: white;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--velora-radius-pill);
+  font-weight: 700;
+}
+
+/* Category Circle Cards */
+.category-card {
+  text-align: center;
+  cursor: pointer;
+}
+
+.category-circle-wrapper {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  box-shadow: var(--velora-shadow-md);
+  transition: var(--velora-transition);
+}
+
+.category-card:hover .category-circle-wrapper {
+  transform: translateY(-8px);
+  box-shadow: var(--velora-shadow-lg);
+  border-color: var(--velora-primary);
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--velora-transition-slow);
+}
+
+.category-card:hover img {
+  transform: scale(1.15);
+}
+
+.category-name {
+  font-family: var(--velora-font-heading);
+  font-weight: 600;
+  color: var(--velora-dark);
+  transition: var(--velora-transition);
+}
+
+.category-card:hover .category-name {
+  color: var(--velora-primary);
+}
+
+/* Why Choose Us Icons */
+.feature-icon-wrapper {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(26, 86, 219, 0.06);
+  border-radius: var(--velora-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--velora-primary);
+  transition: var(--velora-transition);
+  font-size: 1.5rem;
+}
+
+.why-choose-us-card:hover .feature-icon-wrapper {
+  background-color: var(--velora-primary);
+  color: #ffffff;
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Customer Reviews styling */
+.testimonial-card {
+  padding: 2rem;
+  position: relative;
+  background-color: var(--velora-card-bg);
+}
+
+.testimonial-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--velora-border);
+}
+
+.quote-icon {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-size: 2.5rem;
+  color: rgba(26, 86, 219, 0.08);
+}
+
+/* Newsletter Section Overlay */
+.newsletter-banner {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #1d4ed8 100%);
+  color: #ffffff;
+  border-radius: var(--velora-radius-lg);
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+}
+
+/* Footer styling */
+.footer-velora {
+  background-color: #0b0f19;
+  color: #9ca3af;
+  border-top: 1px solid #1f2937;
+}
+
+.footer-velora h5 {
+  color: #ffffff;
+}
+
+.footer-link {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: var(--velora-transition);
+}
+
+.footer-link:hover {
+  color: #ffffff;
+  padding-left: 4px;
+}
+
+.social-circle-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: var(--velora-transition);
+  margin-right: 0.5rem;
+}
+
+.social-circle-link:hover {
+  background-color: var(--velora-primary);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* Skeleton Loading Animation */
+.skeleton {
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite linear;
+  border-radius: var(--velora-radius-sm);
+  display: inline-block;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

@@ -1,0 +1,68 @@
+/* Global Resets & Typography Base */
+
+/* Importing custom css overrides */
+@import './css/custom.css';
+
+/* Extra global configurations */
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+/* Base layouts */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1 0 auto;
+}
+
+/* Page spacing utils */
+.section-padding {
+  padding: 5.5rem 0;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 3.5rem 0;
+  }
+}
+
+/* Rating Stars Utility */
+.rating-stars {
+  color: var(--velora-yellow);
+}
+
+/* Badge overlay positioning */
+.badge-overlay {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+}
+
+.action-overlay {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: var(--velora-transition);
+}
+
+.velora-card:hover .action-overlay {
+  opacity: 1;
+  transform: translateX(0);
+}
